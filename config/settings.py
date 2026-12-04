@@ -141,6 +141,10 @@ MAILERS = {
 }
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "webmaster@localhost")
 
+# The site sends no email yet (no contact form, no public password reset), so the
+# console backend is fine in production for now. Remove this once SMTP is set up.
+SILENCED_SYSTEM_CHECKS = ["mail.E001"]
+
 
 # --- Production security (only active when DEBUG is False) --------------------
 
