@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock B · Varm & personlig · Psykolog Julie Rahbek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6f0; --sand:#f2e6d8; --clay:#c46e4e; --clay-dark:#9c5038;
+    --ink:#3a2a24; --muted:#7a6760; --white:#fffaf5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1}
+  em{font-style:italic;color:var(--clay)}
+  a{color:var(--clay-dark)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+  header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700}
+  .logo i{width:42px;height:42px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:"DM Serif Display";font-style:normal;font-size:1.1rem}
+  nav{display:flex;gap:6px;background:var(--white);padding:6px;border-radius:40px;box-shadow:0 2px 10px rgba(80,40,20,.06)}
+  nav a{padding:8px 16px;border-radius:30px;text-decoration:none;color:var(--ink);font-size:.9rem}
+  nav a:hover{background:var(--sand)}
+  nav a.cta{background:var(--clay);color:#fff}
+
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;padding:50px 0 100px}
+  .badge{display:inline-block;background:#e4efe2;color:#3f6b3f;padding:6px 14px;border-radius:30px;font-size:.85rem;font-weight:500;margin-bottom:24px}
+  .hero h1{font-size:clamp(2.8rem,5.5vw,4.6rem);margin-bottom:24px}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:480px;margin-bottom:34px}
+  .btn{display:inline-block;background:var(--clay);color:#fff;padding:15px 30px;border-radius:40px;text-decoration:none;font-weight:500}
+  .btn:hover{background:var(--clay-dark)}
+  .hero-link{margin-left:20px;color:var(--ink);font-weight:500}
+  .portrait{position:relative}
+  .portrait img{width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;background:var(--sand)}
+  .portrait::before{content:"";position:absolute;inset:-18px 30px 30px -18px;border-radius:50%;background:var(--sand);z-index:-1}
+  .quote{position:absolute;bottom:20px;left:-30px;background:var(--white);padding:18px 22px;border-radius:18px;box-shadow:0 10px 30px rgba(80,40,20,.12);max-width:250px;font-size:.92rem}
+  .quote b{display:block;font-family:"DM Serif Display";font-weight:400;font-size:1.15rem}
+
+  section{padding:90px 0}
+  .center{text-align:center;max-width:640px;margin:0 auto 54px}
+  .center h2,.split h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:14px}
+  .center p{color:var(--muted)}
+  .services{background:var(--sand);border-radius:40px;margin:0 20px}
+  .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .svc div{background:var(--white);border-radius:24px;padding:34px;display:flex;gap:20px}
+  .svc .ic{flex:0 0 52px;height:52px;border-radius:16px;background:#f6dccf;display:grid;place-items:center;font-size:1.4rem}
+  .svc h3{font-size:1.5rem;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:.95rem}
+  .small-note{text-align:center;margin-top:30px;font-size:.88rem;color:var(--muted)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .split p{color:var(--muted)}.split p+p{margin-top:14px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .facts div{background:var(--white);border-radius:18px;padding:18px 20px}
+  .facts b{font-family:"DM Serif Display";font-weight:400;font-size:1.6rem;color:var(--clay);display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips span{background:var(--white);border:1px solid #ecdccc;padding:10px 18px;border-radius:30px;font-weight:500}
+  .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:440px;margin-top:20px}
+  .gallery img{width:100%;height:100%;object-fit:cover;border-radius:24px;background:var(--sand)}
+  .gallery img:first-child{grid-row:span 2}
+
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .price{background:var(--white);border-radius:24px;padding:34px;text-align:center;border:1px solid #f0e3d6}
+  .price.feat{background:var(--clay);color:#fff;border:0}
+  .price h3{font-size:1.4rem}
+  .price .amt{font-family:"DM Serif Display";font-size:2.8rem;margin:14px 0 4px}
+  .price .dur{opacity:.75;font-size:.9rem}
+  .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+  .info-row div{background:var(--sand);border-radius:20px;padding:24px;font-size:.92rem}
+  .info-row h4{margin-bottom:6px}
+
+  .contact{background:var(--ink);color:#f5e9df;border-radius:40px;margin:0 20px 20px;padding:80px 0}
+  .contact h2{font-size:3rem;margin-bottom:16px}
+  .contact a{color:#fff}
+  .contact .cgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .contact .lbl{color:#e8a88e;font-size:.82rem;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em}
+  footer{text-align:center;padding:10px 0 40px;font-size:.85rem;color:var(--muted)}
+
+  @media(max-width:880px){
+    nav a:not(.cta){display:none}
+    .hero,.split,.svc,.price-grid,.info-row,.contact .cgrid{grid-template-columns:1fr}
+    .quote{left:10px}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><i>JR</i>Psykolog Julie Rahbek</a>
+  <nav><a href="#ydelser">Ydelser</a><a href="#om">Om mig</a><a href="#priser">Priser</a><a class="cta" href="#kontakt">Kontakt</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="badge">● Under 2 ugers ventetid</span>
+    <h1>Du behøver ikke <em>stå alene</em> med det</h1>
+    <p>Jeg er autoriseret psykolog og hjælper voksne og par med stress, angst, krise og livets svære perioder – i trygge rammer i Vester Hassing eller online.</p>
+    <a class="btn" href="#kontakt">Book en samtale</a><a class="hero-link" href="#om">Mød mig →</a>
+  </div>
+  <div class="portrait">
+    <img src="https://julierahbekpsykolog.dk/assets/img/juller1.jpg" alt="Julie Rahbek">
+    <div class="quote"><b>Julie Rahbek</b>Autoriseret psykolog · Medlem af Dansk Psykolog Forening</div>
+  </div>
+</div>
+
+<section id="ydelser" class="services"><div class="wrap">
+  <div class="center"><h2>Sådan kan jeg hjælpe</h2><p>Alle forløb tilpasses dig – både længde og indhold.</p></div>
+  <div class="svc">
+    <div><span class="ic">🌿</span><span><h3>Individuel terapi</h3><p>Samtaler hvor vi i fællesskab undersøger det, der fylder, i dit tempo.</p></span></div>
+    <div><span class="ic">💻</span><span><h3>Online terapi</h3><p>Samme samtale – hjemme fra din sofa. Du får et videolink på mail.</p></span></div>
+    <div><span class="ic">🤝</span><span><h3>Parterapi</h3><p>For par, hvor I begge ønsker at arbejde med jeres relation.</p></span></div>
+    <div><span class="ic">📋</span><span><h3>Psykologiske undersøgelser</h3><p>Afdækning af personlighed, ressourcer og begrænsninger, primært arbejdsrelateret.</p></span></div>
+  </div>
+  <p class="small-note">Jeg kan ikke modtage klienter med lægehenvisning og tilskud fra sygesikringen. Find psykologer med tilskud på <a href="https://www.sundhed.dk">sundhed.dk</a>.</p>
+</div></section>
+
+<section id="om"><div class="wrap split">
+  <div>
+    <h2>Hej, jeg er <em>Julie</em></h2>
+    <p>Jeg har arbejdet som psykolog siden 2013 – de første ti år med terapi og udredning af voksne i kommunen. I 2023 åbnede jeg min egen praksis.</p>
+    <p>I terapien trækker jeg på tilknytningsteori, emotionsfokuseret terapi, ACT og medfølelsesfokuseret terapi. Privat er jeg gift, mor til to og bor på landet i Nordjylland.</p>
+    <div class="facts"><div><b>2013</b>Cand.psych., Aalborg Universitet</div><div><b>2016</b>Autoriseret af Psykolognævnet</div></div>
+  </div>
+  <div>
+    <h3 style="font-size:1.5rem;margin-bottom:18px">Jeg har erfaring med</h3>
+    <div class="chips"><span>Stress & belastning</span><span>Angst</span><span>Depression</span><span>Krise</span><span>Selvværd</span><span>Livet med kronisk sygdom</span><span>Pårørende</span></div>
+  </div>
+</div></section>
+
+<section id="lokaler" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:2.4rem">Klinikken på Hækken 3</h2>
+  <p style="color:var(--muted)">Rolige, naturskønne omgivelser · gratis parkering · bus 1 til døren · handicapvenligt toilet</p>
+  <div class="gallery">
+    <img src="https://julierahbekpsykolog.dk/assets/img/terapilokale.jpg" alt="Terapilokale">
+    <img src="https://julierahbekpsykolog.dk/assets/img/ventevælre.jpg" alt="Venteværelse">
+    <img src="https://julierahbekpsykolog.dk/assets/img/hækken3.jpg" alt="Klinikken">
+  </div>
+</div></section>
+
+<section id="priser"><div class="wrap">
+  <div class="center"><h2>Priser</h2><p>Sygeforsikringen “danmark”, pensions- og forsikringsselskaber eller din arbejdsgiver giver ofte tilskud.</p></div>
+  <div class="price-grid">
+    <div class="price"><h3>Individuel terapi</h3><div class="amt">1.100 kr</div><div class="dur">50 minutter</div></div>
+    <div class="price feat"><h3>Parterapi</h3><div class="amt">1.700 kr</div><div class="dur">90 minutter</div></div>
+    <div class="price"><h3>Online terapi</h3><div class="amt">1.100 kr</div><div class="dur">50 minutter</div></div>
+  </div>
+  <div class="info-row">
+    <div><h4>Betaling</h4>MobilePay efter samtalen, eller efter aftale. Jeg kan fakturere direkte til dit forsikringsselskab.</div>
+    <div><h4>Afbud</h4>Senest kl. 13.00 dagen før. Ved udeblivelse eller for sent afbud betales fuld pris.</div>
+    <div><h4>Undersøgelser</h4>Pris for psykologiske undersøgelser aftales individuelt.</div>
+  </div>
+</div></section>
+
+<section id="kontakt" class="contact"><div class="wrap cgrid">
+  <div><h2>Lad os tage en snak</h2><p style="opacity:.8">Ring eller skriv – jeg vender tilbage hurtigst muligt.</p></div>
+  <div><div class="lbl">Telefon & mail</div><a href="tel:60589932">60 58 99 32</a><br><a href="mailto:julierahbekpsykolog@gmail.com">julierahbekpsykolog@gmail.com</a></div>
+  <div><div class="lbl">Find vej</div>Hækken 3, 9310 Vodskov<br>Ca. 20 min. fra Aalborg</div>
+</div></section>
+</main>
+<footer>Psykolog Julie Rahbek · CVR 44205122 · Persondata · Siden bruger ikke cookies</footer>
+</body>
+</html>
