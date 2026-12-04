@@ -1,10 +1,269 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Forside · Julie Rahbek Psykolog{% endblock %}
+{% block title %}Psykolog i Vodskov ved Aalborg · Julie Rahbek{% endblock %}
+{% block meta_description %}Autoriseret psykolog Julie Rahbek tilbyder terapi, online terapi og parterapi i Vester Hassing ved Vodskov, 20 minutter fra Aalborg. Hjælp til stress, angst, depression og krise.{% endblock %}
+
+{% block extra_head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{{ structured_data }}</script>
+{% endblock %}
+
+{% block header %}
+<nav class="navbar navbar-expand-lg site-header" aria-label="Hovedmenu">
+  <div class="container">
+    <a class="navbar-brand lh-sm" href="{% url 'core:home' %}">
+      <span class="font-serif fs-4">Julie Rahbek</span>
+      <small class="d-block eyebrow text-body-secondary">Autoriseret psykolog</small>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Vis menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#om">Om mig</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hjaelp">Hvad kan jeg hjælpe med</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ydelser">Ydelser</a></li>
+        <li class="nav-item"><a class="nav-link" href="#priser">Priser</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">Spørgsmål</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endblock %}
 
 {% block content %}
-<section class="container py-5">
-  <h1>Velkommen</h1>
-  <p class="lead">Siden er under opbygning.</p>
+
+{# ---------- Hero ---------- #}
+<section class="container text-center py-5 my-md-5">
+  <div class="eyebrow text-sage">{{ site.hero_eyebrow }}</div>
+  <h1 class="display-3 font-serif mx-auto my-4" style="max-width: 780px;">{{ site.hero_title }}</h1>
+  <p class="lead text-body-secondary mx-auto mb-4" style="max-width: 580px;">{{ site.hero_lead }}</p>
+  <div class="d-flex gap-3 justify-content-center flex-wrap">
+    <a class="btn btn-sage btn-lg rounded-pill px-4" href="#kontakt">Book en tid</a>
+    <a class="btn btn-outline-sage btn-lg rounded-pill px-4" href="#om">Mød mig</a>
+  </div>
+  {% if site.notice_text %}<p class="notice mt-5 mb-0">{{ site.notice_text }}</p>{% endif %}
 </section>
+
+{# ---------- Om mig ---------- #}
+<section id="om" class="border-top py-5">
+  <div class="container py-md-5">
+    <div class="row align-items-center g-5">
+      <div class="col-md-5">
+        <img class="portrait img-fluid w-100 mx-auto d-block" src="{% static 'img/portraet.jpg' %}" alt="Psykolog Julie Rahbek" width="337" height="600">
+      </div>
+      <div class="col-md-7 ps-md-5">
+        <div class="eyebrow text-sage">Om mig</div>
+        <h2 class="display-5 font-serif mt-2 mb-4">{{ site.about_title }}</h2>
+        {{ site.about_body|linebreaks }}
+
+        {% if site.about_quote %}
+        <blockquote class="quote font-serif fs-3 my-4 ps-4">“{{ site.about_quote }}”</blockquote>
+        {% endif %}
+
+        <div class="d-flex flex-wrap gap-4 gap-md-5 border-top pt-4 mt-4 small text-body-secondary">
+          <div><span class="d-block font-serif fs-2 text-body lh-1">2013</span>Cand.psych., Aalborg Universitet</div>
+          <div><span class="d-block font-serif fs-2 text-body lh-1">2016</span>
+            {% if site.authorisation_url %}<a href="{{ site.authorisation_url }}" rel="noopener">Autoriseret af Psykolognævnet</a>{% else %}Autoriseret af Psykolognævnet{% endif %}
+          </div>
+          <div><span class="d-block font-serif fs-2 text-body lh-1">DP</span>Medlem af <a href="https://www.dp.dk" rel="noopener">Dansk Psykolog Forening</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ---------- Hvad kan jeg hjælpe med ---------- #}
+{% if topics %}
+<section id="hjaelp" class="border-top py-5 bg-paper">
+  <div class="container py-md-5">
+    <h2 class="display-6 font-serif mb-5">Hvad kan jeg hjælpe med?</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 g-lg-5">
+      {% for topic in topics %}
+      <div class="col">
+        <h3 class="font-serif fs-3 mb-2">{{ topic.title }}</h3>
+        <div class="text-body-secondary">{{ topic.text|linebreaks }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- Ydelser ---------- #}
+<section id="ydelser" class="border-top py-5">
+  <div class="container py-md-5">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4"><h2 class="display-6 font-serif">Det tilbyder jeg</h2></div>
+      <div class="col-md-8 text-body-secondary">
+        Forløbet tilpasses dig og dine behov. Bemærk: Jeg kan ikke modtage henviste klienter med tilskud via sygesikringen – se <a href="https://www.sundhed.dk" rel="noopener">sundhed.dk</a> for psykologer med offentligt tilskud.
+      </div>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+      {% for service in services %}
+      <div class="col">
+        <div class="card h-100 bg-paper">
+          <div class="card-body p-4">
+            <h3 class="card-title font-serif fs-3">{{ service.title }}</h3>
+            <div class="card-text small text-body-secondary">{{ service.text|linebreaks }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ---------- Sådan foregår det ---------- #}
+{% if steps %}
+<section id="forloeb" class="border-top py-5">
+  <div class="container py-md-5">
+    <h2 class="display-6 font-serif mb-5">Sådan foregår det</h2>
+    <ol class="row row-cols-1 row-cols-md-3 g-4 list-unstyled mb-0">
+      {% for step in steps %}
+      <li class="col">
+        <span class="step-number font-serif">{{ forloop.counter }}</span>
+        <h3 class="font-serif fs-3 mt-3 mb-2">{{ step.title }}</h3>
+        <div class="text-body-secondary">{{ step.text|linebreaks }}</div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- Klinikken ---------- #}
+<section id="lokaler" class="border-top py-5">
+  <div class="container py-md-5">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4"><h2 class="display-6 font-serif">Klinikken</h2></div>
+      <div class="col-md-8 text-body-secondary">
+        Rolige og naturskønne omgivelser i {{ site.area|default:site.city }}, ca. 20 minutter i bil fra Aalborg. Gratis parkering, handicapvenligt toilet og bus 1 mod Hals lige til døren.
+        <a href="https://www.google.com/maps/search/?api=1&query={{ site.street|urlencode }}%2C+{{ site.postcode }}+{{ site.city|urlencode }}" rel="noopener" target="_blank">Find vej</a>
+      </div>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <figure class="col mb-0">
+        <img class="img-fluid rounded photo" src="{% static 'img/terapilokale.jpg' %}" alt="Terapilokalet" loading="lazy" width="1600" height="1200">
+        <figcaption class="mt-2 small text-body-secondary"><span class="d-block font-serif fs-5 text-body">Terapilokale</span>Rolige omgivelser</figcaption>
+      </figure>
+      <figure class="col mb-0">
+        <img class="img-fluid rounded photo" src="{% static 'img/ventevaerelse.jpg' %}" alt="Venteværelset" loading="lazy" width="1600" height="1200">
+        <figcaption class="mt-2 small text-body-secondary"><span class="d-block font-serif fs-5 text-body">Venteværelse</span>Handicapvenlige toiletfaciliteter</figcaption>
+      </figure>
+      <figure class="col mb-0">
+        <img class="img-fluid rounded photo" src="{% static 'img/klinikken.jpg' %}" alt="Klinikken set udefra, {{ site.street }}" loading="lazy" width="1600" height="1200">
+        <figcaption class="mt-2 small text-body-secondary"><span class="d-block font-serif fs-5 text-body">{{ site.street }}</span>Bus 1 mod Hals går lige til døren</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{# ---------- Priser ---------- #}
+<section id="priser" class="border-top py-5">
+  <div class="container py-md-5">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4"><h2 class="display-6 font-serif">Priser</h2></div>
+      <div class="col-md-8 text-body-secondary">{{ site.subsidy_text|linebreaks }}</div>
+    </div>
+
+    <ul class="list-group">
+      {% for price in prices %}
+      <li class="list-group-item bg-paper d-flex justify-content-between align-items-center gap-3 px-4 py-3">
+        <span>{{ price.name }}{% if price.duration %} <span class="text-body-secondary">· {{ price.duration }}</span>{% endif %}</span>
+        <span class="font-serif fs-5 text-nowrap">{{ price.amount }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="row g-4 mt-4 small text-body-secondary">
+      <div class="col-md-4"><h3 class="fs-6 fw-semibold text-body">Betaling</h3>{{ site.payment_text|linebreaks }}</div>
+      <div class="col-md-4"><h3 class="fs-6 fw-semibold text-body">Afbud</h3>{{ site.cancellation_text|linebreaks }}</div>
+      <div class="col-md-4"><h3 class="fs-6 fw-semibold text-body">Tavshedspligt</h3><p>Journal føres i et sikkert system og slettes 5 år efter sidste konsultation.</p></div>
+    </div>
+  </div>
+</section>
+
+{# ---------- FAQ ---------- #}
+{% if faqs %}
+<section id="faq" class="border-top py-5">
+  <div class="container py-md-5">
+    <div class="row g-4">
+      <div class="col-md-4"><h2 class="display-6 font-serif">Spørgsmål og svar</h2></div>
+      <div class="col-md-8">
+        <div class="accordion accordion-flush" id="faqList">
+          {% for faq in faqs %}
+          <div class="accordion-item bg-transparent">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed bg-transparent fs-5 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ faq.pk }}" aria-expanded="false" aria-controls="faq{{ faq.pk }}">
+                {{ faq.question }}
+              </button>
+            </h3>
+            <div id="faq{{ faq.pk }}" class="accordion-collapse collapse" data-bs-parent="#faqList">
+              <div class="accordion-body px-0 pt-0 text-body-secondary">{{ faq.answer|linebreaks }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------- Kontakt ---------- #}
+<section id="kontakt" class="bg-sage text-white py-5">
+  <div class="container py-md-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h2 class="display-5 font-serif">Tag det første skridt</h2>
+        <p class="opacity-75 mt-3">Ring, skriv en sms eller send en mail – så finder vi en tid.</p>
+      </div>
+      <div class="col-md-3">
+        <div class="eyebrow opacity-75 mb-2">Kontakt</div>
+        <a class="link-light fs-5" href="tel:{{ site.phone_link }}">{{ site.phone }}</a><br>
+        <a class="link-light" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% if site.phone_hours %}<p class="small opacity-75 mt-2 mb-0">{{ site.phone_hours }}</p>{% endif %}
+      </div>
+      <div class="col-md-3">
+        <div class="eyebrow opacity-75 mb-2">Adresse</div>
+        {{ site.street }}{% if site.area %}, {{ site.area }}{% endif %}<br>{{ site.postcode }} {{ site.city }}<br>Gratis parkering
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-6">
+        <p class="small opacity-75 mb-0">Skriv ikke følsomme oplysninger om dit helbred i mails eller sms'er – almindelig mail er ikke krypteret. Et par ord om, at du ønsker en tid, er nok.</p>
+      </div>
+      <div class="col-md-6">
+        <div class="crisis rounded p-3 small">
+          <strong class="d-block mb-1">Er du i akut krise?</strong>
+          Har du brug for hjælp med det samme, så kontakt din egen læge eller lægevagten, eller ring 112.
+          Har du tanker om selvmord, kan du ringe anonymt til Livslinien på <a class="link-light" href="tel:+4570201201">70 201 201</a>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Sticky call button, phones only #}
+<a class="btn btn-sage rounded-pill shadow call-button d-md-none" href="tel:{{ site.phone_link }}">Ring {{ site.phone }}</a>
+{% endblock %}
+
+{% block footer %}
+<div class="container py-4 small text-body-secondary">
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <span>Psykolog Julie Rahbek · {{ site.street }}, {{ site.postcode }} {{ site.city }}{% if site.cvr %} · CVR {{ site.cvr }}{% endif %}</span>
+    <span>Siden bruger ikke cookies</span>
+  </div>
+  <details class="mt-3">
+    <summary class="text-sage">Persondata og klagemuligheder</summary>
+    <p class="mt-2" style="max-width: 720px;">Som autoriseret psykolog har jeg tavshedspligt. Jeg fører journal i et sikkert system, og oplysningerne slettes 5 år efter sidste konsultation. Jeg har dog skærpet underretningspligt til kommunen, hvis jeg vurderer, at nogen kan komme alvorligt til skade, eller hvis der er bekymring for et barns trivsel. Du kan klage over behandlingen af dine personoplysninger til <a href="https://www.datatilsynet.dk" rel="noopener">Datatilsynet</a>.</p>
+    <p style="max-width: 720px;">Er du utilfreds med den faglige behandling, kan du klage til <a href="https://stpk.dk" rel="noopener">Styrelsen for Patientklager</a>.</p>
+  </details>
+</div>
 {% endblock %}

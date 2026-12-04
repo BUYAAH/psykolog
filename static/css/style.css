@@ -1,1 +1,100 @@
-/* Site-wide styles. Bootstrap is loaded from CDN in templates/base.html. */
+/* Site-wide styles. Bootstrap is loaded from CDN in templates/base.html.
+   Layout and spacing come from Bootstrap classes in the templates;
+   this file only sets the theme (colors, fonts) and a few custom touches. */
+
+/* --- Theme: override Bootstrap's own CSS variables ----------------------- */
+:root {
+  --sage: #55695a;
+  --sage-light: #7d9480;
+  --paper: #fffdf9;
+
+  --bs-body-bg: #f6f4ef;
+  --bs-body-color: #2b2f2c;
+  --bs-secondary-color: #6b726c;       /* used by .text-body-secondary */
+  --bs-body-font-family: Karla, system-ui, sans-serif;
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.7;
+  --bs-border-color: #e2ded4;
+  --bs-link-color-rgb: 85, 105, 90;    /* = --sage */
+  --bs-link-hover-color-rgb: 43, 47, 44;
+}
+
+html { scroll-padding-top: 90px; }   /* so #anchors don't hide under the sticky navbar */
+
+/* --- Helpers used in the templates -------------------------------------- */
+.font-serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.text-sage  { color: var(--sage) !important; }
+.bg-sage    { background-color: var(--sage) !important; }
+.bg-paper   { background-color: var(--paper) !important; }
+.eyebrow    { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+
+/* --- Buttons in the theme color (same pattern Bootstrap uses internally) - */
+.btn-sage {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--sage);
+  --bs-btn-border-color: var(--sage);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #2b2f2c;
+  --bs-btn-hover-border-color: #2b2f2c;
+  --bs-btn-active-bg: #2b2f2c;
+  --bs-btn-active-border-color: #2b2f2c;
+}
+.btn-outline-sage {
+  --bs-btn-color: var(--sage);
+  --bs-btn-border-color: var(--sage-light);
+  --bs-btn-hover-color: #2b2f2c;
+  --bs-btn-hover-bg: var(--paper);
+  --bs-btn-hover-border-color: var(--sage);
+  --bs-btn-active-bg: var(--paper);
+  --bs-btn-active-color: #2b2f2c;
+}
+
+/* --- Navbar ------------------------------------------------------------- */
+/* base.html wraps the navbar in <header>, so the header is what sticks. */
+body > header { position: sticky; top: 0; z-index: 1030; }
+.site-header { background: rgba(246, 244, 239, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bs-border-color); }
+.site-header .nav-link { color: var(--bs-body-color); }
+.site-header .nav-link:hover { color: var(--sage); }
+
+/* --- Custom touches ----------------------------------------------------- */
+/* Arched portrait */
+.portrait { max-width: 400px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 200px 200px 6px 6px; }
+
+/* Clinic photos: same shape for all three */
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Green "available" dot in front of the waiting-time notice */
+.notice { display: inline-flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--sage); }
+.notice::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #8fb28f;
+  animation: pulse 2s ease-out infinite;
+}
+/* A soft ring that grows out from the dot and fades away */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(143, 178, 143, .7); }
+  70%  { box-shadow: 0 0 0 10px rgba(143, 178, 143, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(143, 178, 143, 0); }
+}
+/* Respect visitors who have turned off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  .notice::before { animation: none; box-shadow: 0 0 0 4px #dfe9df; }
+}
+
+details summary { cursor: pointer; }
+
+/* Quote under Om mig */
+.quote { border-left: 3px solid var(--sage-light); color: var(--sage); line-height: 1.3; }
+
+/* Numbered circles in "Sådan foregår det" */
+.step-number { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--sage-light); color: var(--sage); font-size: 1.6rem; }
+
+/* FAQ accordion in the theme colors */
+.accordion { --bs-accordion-active-color: var(--sage); --bs-accordion-btn-focus-box-shadow: none; --bs-accordion-border-color: var(--bs-border-color); }
+
+/* Crisis box in the contact section */
+.crisis { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); }
+
+/* Call button that follows the screen on phones */
+.call-button { position: fixed; right: 16px; bottom: 16px; z-index: 1020; }
+#kontakt { padding-bottom: 5rem !important; }   /* room so the call button doesn't cover the text */
+@media (min-width: 768px) { #kontakt { padding-bottom: 3rem !important; } }
